@@ -449,6 +449,11 @@ export interface CronRunRow {
   navs_from_bulk: number | null;
   navs_per_code: number | null;
   bulk_available: boolean | null;
+  // Absent (null) on runs before the AMFI NAVAll.txt feed was added.
+  amfi_available?: boolean | null;
+  navs_source_amfi?: number | null;
+  navs_source_mfapi?: number | null;
+  navs_behind?: number | null;
   details?: Record<string, unknown> & { errors?: string[]; errors_truncated?: boolean };
 }
 

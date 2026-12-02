@@ -60,6 +60,8 @@ export function runFlags(r: CronRunRow): string[] {
   if (r.duration_ms != null && r.duration_ms > SLOW_MS) flags.push("Slow (> 5 min)");
   if (r.navs_failed) flags.push(`${r.navs_failed} NAV codes failed`);
   if (r.bulk_available === false) flags.push("Bulk NAV feed down");
+  else if (r.amfi_available === false) flags.push("AMFI NAV file down (mfapi used)");
+  if (r.navs_behind) flags.push(`${r.navs_behind} funds behind NAV feed`);
   else if (
     r.navs_per_code != null &&
     r.unique_amfi_codes &&
@@ -297,6 +299,8 @@ function RunDetail({ run, closeHref }: { run: CronRunRow; closeHref: string }) {
               ["NAVs fetched", fmtNum(run.navs_fetched)],
               ["NAV codes failed", fmtNum(run.navs_failed)],
               ["From bulk / per-code", run.navs_from_bulk != null ? `${fmtNum(run.navs_from_bulk)} / ${fmtNum(run.navs_per_code)}` : "—"],
+              ["Latest NAV from AMFI / mfapi", run.navs_source_amfi != null ? `${fmtNum(run.navs_source_amfi)} / ${fmtNum(run.navs_source_mfapi)}` : "—"],
+              ["Funds behind NAV feed", fmtNum(run.navs_behind)],
               ["Schemes updated", fmtNum(run.schemes_updated)],
               ["Snapshots", fmtNum(run.snapshots_updated)],
               ["Portfolios refreshed", fmtNum(run.portfolios_refreshed)],
